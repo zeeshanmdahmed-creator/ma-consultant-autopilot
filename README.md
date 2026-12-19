@@ -6,12 +6,12 @@ Design + execution autopilot for MA Consultant and Services, Hyderabad: chat ans
 **Repo:** https://github.com/zeeshanmdahmed-creator/ma-consultant-autopilot
 
 ## What's inside
-- **Chat autopilot** — 45-question keyword knowledge base (floor plan, elevation, interior, 2D/3D, BOQ, approval support; cost/sq ft range, timeline, materials, labour, supervision, quality, payment stages), suggested chips, human-handoff fallback instead of guessing.
+- **Chat autopilot** — 44-question keyword knowledge base (floor plan, elevation, interior, 2D/3D, approval support; cost/sq ft range, timeline, materials, labour, supervision, quality, payment stages), suggested chips, human-handoff fallback instead of guessing.
 - **Lead qualification** — in-chat flow + form: name, phone/WhatsApp, location, plot size, facing, floors, design/execution/both, budget, timeline, site-visit date. Saves lead, generates a `wa.me` deep link with prefilled summary (official number set in Settings — empty by default, never invented).
 - **Estimate range calculator** — area/floor × floors × package (economical/premium/luxury), design-only vs execution vs both. Rates are **EDITABLE PLACEHOLDER RATES — BOSS APPROVAL REQUIRED**, editable in Settings, with a clear "range, not final quote" disclaimer.
 - **Dashboard** — localStorage leads, hot/warm/cold scoring, status (new/contacted/visit/quoted/won/lost), conversation summary, Day 1/3/7 follow-ups, search/filter, CSV export, delete.
 - **Templates** — WhatsApp (greeting, qualification, estimate, site visit, follow-up Day 1/3/7, quotation, payment reminder), Instagram/Facebook DM scripts, copy buttons.
-- **Knowledge Base** — searchable 45 Q&A (also `KNOWLEDGE-BASE.md`).
+- **Knowledge Base** — searchable 44 Q&A (also `KNOWLEDGE-BASE.md`).
 - **SOP** — boss/Zeeshan roles, handoff rules, SLAs (also `SOP.md`).
 - **Settings** — WhatsApp number, areas served, placeholder rates; saved in localStorage.
 
