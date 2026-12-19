@@ -2,8 +2,8 @@
 
 ## Roles
 - **Boss:** approves rates, packages, payment terms, final quotations, discounts, WhatsApp number and areas served. Handles negotiation, complaints, legal matters and key meetings.
-- **Zeeshan (Civil Engineer):** design (plans, elevations, interiors, drawings, BOQ), site visits, estimate ranges, supervision coordination, quality checks, daily lead follow-up.
-- **Autopilot:** instant FAQ answers (45 Q&A), lead qualification, estimate *ranges*, site-visit intent, templates, Day 1/3/7 follow-up reminders. Never gives a final price.
+- **Zeeshan (Civil Engineer):** design (plans, elevations, interiors, drawings), site visits, estimate ranges, supervision coordination, quality checks, daily lead follow-up.
+- **Autopilot:** instant FAQ answers (44 Q&A), lead qualification, estimate *ranges*, site-visit intent, templates, Day 1/3/7 follow-up reminders. Never gives a final price.
 
 ## Human handoff — autopilot must stop and escalate when
 - Price negotiation, discount or "final price" requests
