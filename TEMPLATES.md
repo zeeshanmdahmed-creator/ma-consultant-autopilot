@@ -5,7 +5,7 @@ Copy-paste for WhatsApp Business app (free), Instagram and Facebook DMs. Replace
 ## WhatsApp — Greeting
 
 ```
-Assalamu alaikum [Name], thank you for contacting MA Consultant and Services, Hyderabad. We handle complete home design + construction — floor plan, elevation, interiors, BOQ and execution. May I ask a few quick questions about your plot so we guide you correctly?
+Assalamu alaikum [Name], thank you for contacting MA Consultant and Services, Hyderabad. We handle complete home design + construction — floor plan, elevation, interiors and execution. May I ask a few quick questions about your plot so we guide you correctly?
 ```
 
 ## WhatsApp — Qualification
@@ -41,7 +41,7 @@ Assalamu alaikum [Name], following up on your home design/construction enquiry. 
 ## WhatsApp — Follow-up Day 3
 
 ```
-[Name], a good floor plan + elevation decided early saves cost during construction. We can start with design and a clear BOQ so your budget is planned before building. Shall we discuss your plot for 10 minutes today?
+[Name], a good floor plan + elevation decided early saves cost during construction. We can start with design and a clear written quotation so your budget is planned before building. Shall we discuss your plot for 10 minutes today?
 ```
 
 ## WhatsApp — Follow-up Day 7
@@ -198,7 +198,7 @@ Assalamu alaikum, we missed your call — sorry about that. This is MA Consultan
 ## WhatsApp — Design Only
 
 ```
-Assalamu alaikum [Name], design-only is available: floor plan, elevation, furnished plan, architectural/structural/electrical/plumbing drawings, 3D and BOQ as per scope. Share plot details and which drawings you need; exact fee is confirmed in writing before starting.
+Assalamu alaikum [Name], design-only is available: floor plan, elevation, furnished plan, architectural/structural/electrical/plumbing drawings, 3D as per scope. Share plot details and which drawings you need; exact fee is confirmed in writing before starting.
 ```
 
 ## WhatsApp — Renovation / Extension
@@ -348,7 +348,7 @@ Assalamu alaikum [Name], thank you for your enquiry through Facebook. Please con
 ## Facebook — Group Post (value, no spam)
 
 ```
-Planning a home in Hyderabad? Decide these before construction: final floor plan, elevation sides/elements, future floors for foundation planning, and a written BOQ/inclusions list. Mistakes on paper are free; mistakes in concrete are not. Questions welcome — MA Consultant and Services.
+Planning a home in Hyderabad? Decide these before construction: final floor plan, elevation sides/elements, future floors for foundation planning, and a written scope/inclusions list. Mistakes on paper are free; mistakes in concrete are not. Questions welcome — MA Consultant and Services.
 ```
 
 ## Facebook — Event / Site Visit Invite
