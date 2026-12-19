@@ -54,9 +54,11 @@ details{background:#fff;border:1px solid #e3dbc9;border-radius:14px;padding:14px
 .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:11px}.kpi .card{text-align:center}.kpi b{font-size:28px;display:block;color:#16283f}
 footer{background:#101c2b;color:#b9c7d8;padding:28px 16px;text-align:center;font-size:13px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:#16283f;color:#fff;padding:12px 18px;border-radius:12px;z-index:50;transition:.25s;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}.toast.show{transform:translateX(-50%)}
+:focus-visible{outline:3px solid #e8c97a;outline-offset:2px}.btn{transition:transform .15s,box-shadow .15s}.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(22,40,63,.18)}.card{transition:transform .15s,box-shadow .15s}.card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(30,40,55,.10)}.ready{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:11px;margin:14px 0}.ready .card{border-top:4px solid #d8c995}.ready .ok{border-top-color:#2e9e5b}.ready .wait{border-top-color:#c0392b}.due{color:#b42318;font-weight:900}.today{color:#b54708;font-weight:900}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;padding:10px 14px;border-radius:10px}
+@media print{header,nav,.composer,.chips,.toolbar,.toast{display:none!important}.panel{display:block!important;page-break-before:always}body{background:#fff}.wrap{max-width:none}}
 @media(max-width:640px){.pill{display:none}.hero{padding:26px 19px}.msg{max-width:94%}#msgs{height:430px}.composer .btn{padding:11px 13px}.brand b{font-size:15px}}
 </style></head><body>
-<header class="top"><div class="topin"><div class="brand"><div class="logo">MA</div><div><b>MA Consultant and Services</b><span>Design + Execution · Hyderabad</span></div></div><span class="pill">BUSINESS AUTOPILOT</span></div>
+<a class="skip" href="#p-home">Skip to content</a><header class="top"><div class="topin"><div class="brand"><div class="logo">MA</div><div><b>MA Consultant and Services</b><span>Design + Execution · Hyderabad</span></div></div><span class="pill">BUSINESS AUTOPILOT</span></div>
 <nav id="nav">
 <button data-p="home" class="on">Home &amp; Chat</button><button data-p="estimate">Estimate Range</button><button data-p="lead">Start a Project</button><button data-p="dash">Dashboard</button><button data-p="templates">Templates</button><button data-p="faq">Knowledge Base</button><button data-p="sop">SOP</button><button data-p="settings">Settings</button>
 </nav></header>
@@ -77,8 +79,9 @@ footer{background:#101c2b;color:#b9c7d8;padding:28px 16px;text-align:center;font
   <div class="card"><div class="icon">🤝</div><h3>Human Handoff</h3><p>Negotiation, complaints, legal or final-quote questions go straight to the boss / Zeeshan.</p></div>
  </div>
 
+ <h2>Boss Launch Readiness</h2><p class="sub">Live checklist from Settings on this device. Green = ready, red = boss decision still needed before sharing with clients.</p><div class="ready" id="readiness"></div>
  <h2>Chat Autopilot</h2><p class="sub">Ask about design or execution. Try a suggested question, or type your own. If the autopilot is unsure, it will hand you to a human instead of guessing.</p>
- <div class="chatbox"><div class="chathead"><div><b><span class="dot"></span>MA Autopilot</b><span>Design + execution answers · ranges only, final quote by team</span></div><button class="btn small" onclick="startQualify()">Qualify my project</button></div>
+ <div class="chatbox"><div class="chathead"><div><b><span class="dot"></span>MA Autopilot</b><span>Design + execution answers · ranges only, final quote by team</span></div><span><button class="btn small ghost" onclick="copyChat()">Copy chat</button> <button class="btn small" onclick="startQualify()">Qualify my project</button></span></div>
  <div id="msgs" aria-live="polite"></div><div class="chips" id="chips"></div>
  <div class="composer"><input id="chatIn" placeholder="e.g. What is cost per sq ft for G+1?" onkeydown="if(event.key==='Enter')sendChat()"><button class="btn" onclick="sendChat()">Send</button></div></div>
  <div class="notice"><b>Guardrail:</b> All prices shown here are <b>editable placeholder ranges — boss approval required</b>. They are not a final MA quotation. Approvals and timelines are never guaranteed by the autopilot.</div>
@@ -91,7 +94,7 @@ footer{background:#101c2b;color:#b9c7d8;padding:28px 16px;text-align:center;font
 <label><span>Floors</span><select id="eFloors"><option value="1">Ground only (G)</option><option value="2" selected>G+1 (2 floors)</option><option value="3">G+2 (3 floors)</option><option value="4">G+3 (4 floors)</option><option value="5">G+4 (5 floors)</option></select></label>
 <label><span>Package</span><select id="ePkg"><option value="economical">Economical</option><option value="premium" selected>Premium</option><option value="luxury">Luxury</option></select></label>
 <label><span>Scope</span><select id="eScope"><option value="both" selected>Design + Execution</option><option value="execution">Execution only</option><option value="design">Design only</option></select></label>
-</div><p><button class="btn dark" onclick="calcEstimate()">Calculate Range</button> <button class="btn ghost" onclick="show('lead')">Use this in my enquiry →</button></p>
+</div><p><button class="btn dark" onclick="calcEstimate()">Calculate Range</button> <button class="btn ghost" onclick="show('lead')">Use this in my enquiry →</button> <button class="btn ghost" onclick="copyEstimate()">Copy estimate summary</button></p>
 <div id="eOut"></div></div></section>
 
 <section class="panel" id="p-lead"><h2>Start a Project</h2><p class="sub">60-second qualification. Your details save to the dashboard on this device and generate a WhatsApp summary you can send to the team.</p>
@@ -113,7 +116,7 @@ footer{background:#101c2b;color:#b9c7d8;padding:28px 16px;text-align:center;font
 <div class="kpi" id="kpis"></div>
 <div class="toolbar"><input id="dSearch" placeholder="Search name, phone, area…" oninput="renderDash()">
 <select id="dFilter" onchange="renderDash()"><option value="">All statuses</option><option>new</option><option>contacted</option><option>visit</option><option>quoted</option><option>won</option><option>lost</option></select>
-<select id="dScore" onchange="renderDash()"><option value="">All scores</option><option>hot</option><option>warm</option><option>cold</option></select>
+<select id="dDue" onchange="renderDash()"><option value="">All follow-ups</option><option value="due">Due / overdue</option><option value="today">Due today</option><option value="upcoming">Upcoming</option></select><select id="dScore" onchange="renderDash()"><option value="">All scores</option><option>hot</option><option>warm</option><option>cold</option></select>
 <button class="btn dark small" onclick="exportCSV()">Export CSV</button><button class="btn ghost small" onclick="exportBackup()">Backup JSON</button><label class="btn ghost small" style="cursor:pointer">Import backup<input type="file" accept="application/json" hidden onchange="importBackup(event)"></label><button class="btn ghost small" onclick="seedDemo()">Add demo lead</button></div>
 <div class="tblwrap"><table><thead><tr><th>Lead</th><th>Project</th><th>Score</th><th>Status</th><th>Follow-up</th><th>Summary</th><th></th></tr></thead><tbody id="dBody"></tbody></table></div>
 <p class="sub" style="margin-top:10px"><b>localStorage limit:</b> leads live only in this browser on this device. Clearing browser data deletes them; another phone/computer sees an empty dashboard. Export CSV / Backup JSON regularly. A shared team dashboard needs a backend/CRM or paid WhatsApp Business API — not built into this free demo.</p></section>
@@ -164,8 +167,8 @@ function safeParse(k,f){try{let v=JSON.parse(localStorage.getItem(k)||"null");re
 function clone(o){return JSON.parse(JSON.stringify(o))}
 let settings=safeParse("ma_settings",clone(DEFAULTS)); if(!settings.rates)settings=clone(DEFAULTS);
 let leads=safeParse("ma_leads",[]); if(!Array.isArray(leads))leads=[];
-function saveLeads(){try{saveLeads()}catch(e){toast("Storage full/blocked — export CSV now")}}
-function saveSettingsStore(){try{saveSettingsStore()}catch(e){toast("Storage full/blocked")}}
+function saveLeads(){try{localStorage.setItem("ma_leads",JSON.stringify(leads))}catch(e){toast("Storage full/blocked — export CSV now")}}
+function saveSettingsStore(){try{localStorage.setItem("ma_settings",JSON.stringify(settings))}catch(e){toast("Storage full/blocked")}}
 // Client view: ?view=client hides internal tabs (visual only, NOT security)
 if(new URLSearchParams(location.search).get("view")==="client"){document.querySelectorAll('#nav button[data-p="dash"],#nav button[data-p="templates"],#nav button[data-p="sop"],#nav button[data-p="settings"]').forEach(b=>b.style.display="none");let d=document.getElementById("demoBanner");if(d)d.innerHTML="<b>Client preview.</b> Internal dashboard/templates/settings are hidden on this link. This is a visual preview only, not password protection — do not treat the full demo link as private."}
 function toast(m){let t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3200)}
@@ -270,9 +273,9 @@ function calcEstimate(){let area=Math.min(20000,Math.max(0,+$("eArea").value||0)
  if(scope==="design"){lo=desLo;hi=desHi}else if(scope==="execution"){lo=execLo;hi=execHi}else{lo=execLo+desLo;hi=execHi+desHi}
  $("eOut").innerHTML='<div class="result"><div style="font-size:12px;letter-spacing:.15em;color:#b9c7d8">PLANNING RANGE · '+map[pkg][2].toUpperCase()+' · '+total.toLocaleString("en-IN")+' SQ FT TOTAL</div><div class="big">'+lakh(lo)+' – '+lakh(hi)+'</div><p style="color:#dbe5f0;margin:8px 0 0">('+inr(lo)+' – '+inr(hi)+')<br>Placeholder rates: execution '+inr(map[pkg][0])+'–'+inr(map[pkg][1])+'/sq ft · design '+inr(r.desLow)+'–'+inr(r.desHigh)+'/sq ft.<br><b>Disclaimer:</b> Range only, not a final quote. Final cost after drawings, soil/site check and boss-approved written quotation.</p></div>';
  return{lo,hi,total}}
-function renderDash(){let q=($("dSearch").value||"").toLowerCase(),f=$("dFilter").value,sc=$("dScore").value;
- $("kpis").innerHTML=[["Total leads",leads.length],["🔥 Hot",leads.filter(l=>l.score==="hot").length],["New",leads.filter(l=>l.status==="new").length],["Visits",leads.filter(l=>l.status==="visit").length],["Won",leads.filter(l=>l.status==="won").length]].map(x=>'<div class="card"><b>'+x[1]+'</b>'+x[0]+'</div>').join("");
- let rows=leads.filter(l=>(!f||l.status===f)&&(!sc||l.score===sc)&&(!q||JSON.stringify(l).toLowerCase().includes(q)));
+function renderDash(){let q=($("dSearch").value||"").toLowerCase(),f=$("dFilter").value,sc=$("dScore").value,dueF=($("dDue")||{}).value||"",today=new Date().toISOString().slice(0,10);let nextFu=l=>(l.followups||[]).find(d=>d>=today)||(l.followups||[])[2]||"";let isDue=l=>!["won","lost"].includes(l.status)&&nextFu(l)&&nextFu(l)<=today;
+ $("kpis").innerHTML=[["Total leads",leads.length],["🔥 Hot",leads.filter(l=>l.score==="hot").length],["New",leads.filter(l=>l.status==="new").length],["Visits",leads.filter(l=>l.status==="visit").length],["Won",leads.filter(l=>l.status==="won").length],["⏰ Due now",leads.filter(isDue).length]].map(x=>'<div class="card"><b>'+x[1]+'</b>'+x[0]+'</div>').join("");
+ let rows=leads.filter(l=>(!f||l.status===f)&&(!sc||l.score===sc)&&(!dueF||(dueF==="due"&&isDue(l))||(dueF==="today"&&nextFu(l)===today)||(dueF==="upcoming"&&nextFu(l)>today))&&(!q||JSON.stringify(l).toLowerCase().includes(q))).sort((a,b)=>String(nextFu(a)).localeCompare(String(nextFu(b))));
  $("dBody").innerHTML=rows.length?rows.map(l=>'<tr><td><b>'+esc(l.name)+'</b><br>'+esc(l.phone)+'<br><small>'+new Date(l.created).toLocaleDateString("en-IN")+' · '+esc(l.source||"form")+'</small></td><td>'+esc(l.loc)+'<br>'+esc(l.plot||"")+' '+esc(l.facing||"")+'<br>'+esc(l.floors||"")+' · '+esc(l.need||"")+'<br>'+esc(l.budget||"")+'</td><td><span class="badge '+l.score+'">'+l.score.toUpperCase()+'</span></td><td><select onchange="setStatus('+l.id+',this.value)">'+["new","contacted","visit","quoted","won","lost"].map(s=>'<option '+(l.status===s?"selected":"")+'>'+s+'</option>').join("")+'</select></td><td>Day1 '+l.followups[0]+'<br>Day3 '+l.followups[1]+'<br>Day7 '+l.followups[2]+(l.visit?'<br>Visit: '+esc(l.visit):"")+'</td><td><small>'+esc(leadSummary(l)).replace(/\n/g,"<br>")+'</small></td><td><button class="btn ghost small" onclick="delLead('+l.id+')">Delete</button></td></tr>').join(""):'<tr><td colspan="7">No leads yet. Submit the project form, use chat qualification, or add a demo lead.</td></tr>'}
 function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
 function setStatus(id,v){let l=leads.find(x=>x.id===id);if(l)l.status=v;saveLeads();renderDash();toast("Status updated: "+v)}
@@ -366,12 +369,16 @@ function renderSettings(){$("sWa").value=settings.wa||"";$("sAreas").value=setti
 function saveSettings(){let wa=$("sWa").value.replace(/\D/g,"");if(wa&&!(wa.length===10||(wa.length===12&&wa.startsWith("91")))){toast("WhatsApp number must be 10 digits or 91 + 10 digits");return}settings.wa=wa.length===10?"91"+wa:wa;settings.areas=$("sAreas").value.trim();
  RATE_FIELDS.forEach(f=>settings.rates[f[0]]=Math.max(0,+$("r_"+f[0]).value||0));
  for(let [a,b] of [["ecoLow","ecoHigh"],["preLow","preHigh"],["luxLow","luxHigh"],["desLow","desHigh"]]){if(settings.rates[a]>settings.rates[b]){[settings.rates[a],settings.rates[b]]=[settings.rates[b],settings.rates[a]]}}
- saveSettingsStore();$("sOut").innerHTML='<div class="notice">✅ Settings saved on this device. WhatsApp: '+(settings.wa||"not set (boss to confirm)")+' · Areas: '+esc(settings.areas)+'</div>';toast("Settings saved")}
-function resetSettings(){settings=clone(DEFAULTS);saveSettingsStore();renderSettings();toast("Placeholder rates reset")}
+ saveSettingsStore();$("sOut").innerHTML='<div class="notice">✅ Settings saved on this device. WhatsApp: '+(settings.wa||"not set (boss to confirm)")+' · Areas: '+esc(settings.areas)+'</div>';toast("Settings saved");renderReadiness()}
+function resetSettings(){settings=clone(DEFAULTS);saveSettingsStore();renderSettings();renderReadiness();toast("Placeholder rates reset")}
+function renderReadiness(){let r=settings.rates,d=DEFAULTS.rates,ratesChanged=Object.keys(d).some(k=>+r[k]!==+d[k]);let items=[["Official WhatsApp",!!settings.wa,settings.wa||"Boss to confirm"],["Areas served",!!settings.areas&&!/to be confirmed/i.test(settings.areas),settings.areas||"Boss to confirm"],["Boss-approved rates",ratesChanged,ratesChanged?"Rates edited on this device":"Still placeholder rates"],["Client-safe link",false,"Split client/boss view before public sharing"]];let el=$("readiness");if(el)el.innerHTML=items.map(x=>'<div class="card '+(x[1]?"ok":"wait")+'"><h3>'+(x[1]?"✅ ":"⏳ ")+x[0]+'</h3><p>'+esc(x[2])+'</p></div>').join("")}
+function copyText(t,msg){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>toast(msg||"Copied")).catch(()=>toast("Copy blocked by browser"))}else toast("Copy not supported here")}
+function copyChat(){copyText([...document.querySelectorAll("#msgs .msg")].map(m=>(m.classList.contains("me")?"Client: ":"MA: ")+m.textContent).join("\n\n"),"Chat copied")}
+function copyEstimate(){let o=$("eOut");if(!o||!o.textContent.trim()){calcEstimate()}copyText("MA Consultant and Services — Estimate Range\n"+$("eOut").textContent.trim()+"\nPlanning range only. Final quotation after drawings/site visit, approved by boss.","Estimate copied")}
 $("chips").innerHTML=CHIPS.map(c=>'<button class="chip" onclick="chipAsk(this)">'+c+'</button>').join("");
 function chipAsk(b){let v=b.textContent;if(v==="Start my project"){startQualify();return}addMsg(v,"me");answer(v)}
 addMsg("Assalamu alaikum! Welcome to MA Consultant and Services, Hyderabad. 🏠\n\nI can answer design questions (floor plan, elevation, interior, 2D/3D, BOQ, approval support) and execution questions (cost range, timeline, materials, supervision, payment stages).\n\nTap a suggested question below, type your own, or tap 'Qualify my project' to start.","bot");
-renderTemplates();renderFAQ();renderSettings();calcEstimate();renderDash();
+renderTemplates();renderFAQ();renderSettings();calcEstimate();renderDash();renderReadiness();
 
 </script>
 </body></html>
