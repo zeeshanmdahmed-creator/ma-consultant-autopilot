@@ -474,3 +474,11 @@ Assalamu alaikum [Name], we have part of your details. To prepare your estimate 
 ```
 Assalamu alaikum [Name], please send clear photos: 1) Plot from road side 2) Left/right neighbours 3) Existing building/plan if any 4) Reference elevation/interior you like. Daylight photos help us advise correctly before site visit. Please do not send original documents — copies only for discussion.
 ```
+
+## Offer — Design + Execution
+
+- **Design fee 50% OFF only when design + execution are taken together.**
+- Design-only: normal design price (keep as is).
+- Discount applies to design fee only, not execution/construction cost. Exact fee in written quotation; no invented rates.
+
+Template: **WhatsApp — Design + Execution 50% OFF Design** (see Autopilot Templates tab).
